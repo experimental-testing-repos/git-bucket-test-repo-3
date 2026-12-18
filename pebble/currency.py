@@ -1,6 +1,6 @@
 """Currency definitions and normalization helpers for Pebble Ledger."""
 
-DEFAULT_CURRENCY = "USD"
+DEFAULT_CURRENCY = "usd"
 
 SUPPORTED_CURRENCIES = frozenset({"USD", "EUR", "GBP", "JPY", "CAD"})
 
