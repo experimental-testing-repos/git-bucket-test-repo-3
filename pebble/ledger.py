@@ -66,3 +66,17 @@ class Ledger:
     @property
     def entries(self) -> List[Entry]:
         return list(self._entries)
+
+    def transfer(
+        self,
+        source: str,
+        destination: str,
+        amount: Amount,
+        currency: Optional[str] = None,
+        memo: str = "",
+    ) -> None:
+        rounded = round_amount(amount, places=2)
+        if rounded <= Decimal("0.00"):
+            raise ValueError("Transfer amount must be positive")
+        self.record(source, -rounded, currency=currency, memo=memo)
+        self.record(destination, rounded, currency=currency, memo=memo)
